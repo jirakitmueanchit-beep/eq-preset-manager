@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EQ & Filter Preset Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Audio EQ & Filter Preset Manager</h1>
+      <p>ระบบจัดการค่าพารามิเตอร์ฟิลเตอร์และอีควอไลเซอร์ (เชื่อมต่อฐานข้อมูล SQLite)</p>
+    </header>
+
+    <section class="card">
+      <h2 id="form-title">เพิ่มพรีเซ็ตใหม่</h2>
+      <form id="preset-form">
+        <input type="hidden" id="preset-id" />
+
+        <div class="grid">
+          <label>
+            ชื่อพรีเซ็ต
+            <input type="text" id="name" placeholder="เช่น Chamber Calibration 500Hz" required />
+          </label>
+
+          <label>
+            ประเภทฟิลเตอร์
+            <select id="filter_type" required>
+              <option value="Band-Pass">Band-Pass</option>
+              <option value="Peaking EQ">Peaking EQ</option>
+              <option value="Low-Shelf">Low-Shelf</option>
+              <option value="High-Shelf">High-Shelf</option>
+            </select>
+          </label>
+
+          <label>
+            ความถี่กลาง (Hz)
+            <input type="number" id="center_freq_hz" step="0.1" min="20" max="20000" placeholder="1000" required />
+          </label>
+
+          <label>
+            เกน (dB)
+            <input type="number" id="gain_db" step="0.1" min="-24" max="24" placeholder="0.0" required />
+          </label>
+
+          <label>
+            ค่า Q Factor
+            <input type="number" id="q_factor" step="0.05" min="0.1" max="20" placeholder="1.41" required />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submit-btn">บันทึกพรีเซ็ต</button>
+          <button type="button" id="cancel-btn" class="secondary hidden">ยกเลิกการแก้ไข</button>
+        </div>
+      </form>
+      <p id="status-msg" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>รายการพรีเซ็ตทั้งหมด</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>ชื่อ</th>
+              <th>ประเภท</th>
+              <th>Freq (Hz)</th>
+              <th>Gain (dB)</th>
+              <th>Q</th>
+              <th>จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="preset-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "eq-preset-manager",
+  "version": "1.0.0",
+  "description": "Web application for managing audio equalizer and filter presets with Express and SQLite",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "sqlite3": "^5.1.7"
+  }
+}
